@@ -48,4 +48,4 @@ Please credit the original authors of any model, texture or animation used. If y
 
 ## 💡 Why this page?
 
-This page was created because there are no decent websites left for uploading Sven Co-op models.
+This page was created because there are no decent websites left for uploading Sven Co-op models..
