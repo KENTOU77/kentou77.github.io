@@ -46,6 +46,6 @@ Other players need the model installed too in order to see it.
 
 Please credit the original authors of any model, texture or animation used. If you want to re-upload a model from this page, ask first.
 
-## 💬 Feedback
+## 💡 Why this page?
 
-Found a bug? Open an issue in the **Issues** tab of this repository.
+This page was created because there are no decent websites left for uploading Sven Co-op models.
