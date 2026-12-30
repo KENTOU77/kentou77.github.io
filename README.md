@@ -1,4 +1,4 @@
-# kentou77's Sven Co-op Models
+# kentous Sven Co-op Models
 
 Welcome! This is where I share my player models for **Sven Co-op**.
 
