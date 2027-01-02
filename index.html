@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kentou Sven Coop Models</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181b1f'/%3E%3Cpath d='M16 12h10v40H16z' fill='%23eceff1'/%3E%3Cpath d='M28 32L42 12h12L40 32l14 20H42z' fill='%235b9bd5'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed, Inter & JetBrains Mono -->
@@ -31,8 +32,8 @@
               surface: '#181b1f',
               card: '#202429',
               border: '#2e343c',
-              amber: '#e87d1e',
-              amberHover: '#ff942e',
+              amber: '#5b9bd5',
+              amberHover: '#7fb2e0',
               olive: '#4d5d40',
               oliveLight: '#6f875a',
               text: '#eceff1',
@@ -63,8 +64,8 @@
     .hazard-stripe {
       background-image: repeating-linear-gradient(
         -45deg,
-        #e87d1e,
-        #e87d1e 8px,
+        #5b9bd5,
+        #5b9bd5 8px,
         #181b1f 8px,
         #181b1f 16px
       );
@@ -72,7 +73,7 @@
 
     /* Subtle amber & olive tactical glow */
     .hero-glow {
-      background: radial-gradient(ellipse 65% 50% at 50% 0%, rgba(232, 125, 30, 0.16), rgba(77, 93, 64, 0.12) 50%, transparent 78%);
+      background: radial-gradient(ellipse 65% 50% at 50% 0%, rgba(91, 155, 213, 0.16), rgba(77, 93, 64, 0.12) 50%, transparent 78%);
     }
 
     /* Custom Scrollbar */
@@ -88,7 +89,7 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #e87d1e;
+      background: #5b9bd5;
     }
 
     .tech-card {
@@ -97,8 +98,8 @@
     }
     .tech-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(232, 125, 30, 0.7);
-      box-shadow: 0 12px 28px -10px rgba(232, 125, 30, 0.2);
+      border-color: rgba(91, 155, 213, 0.7);
+      box-shadow: 0 12px 28px -10px rgba(91, 155, 213, 0.2);
     }
 
     /* 3D Canvas sizing */
@@ -112,6 +113,7 @@
       cursor: grabbing;
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css" />
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
@@ -123,10 +125,10 @@
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 border-b border-sc-border bg-sc-bg/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3 group shrink-0">
         <!-- Kentou Solutions Logo (Stark-style corporate-tech homage in GoldSrc amber/gunmetal) -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 56" class="h-10 sm:h-11 w-auto transition-transform duration-200 group-hover:scale-[1.02]" role="img" aria-label="Kentou Solutions">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 56" class="h-12 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]" role="img" aria-label="Kentou Solutions">
           <defs>
             <linearGradient id="ks-metal" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#ffffff" />
@@ -134,9 +136,9 @@
               <stop offset="100%" stop-color="#8b96a3" />
             </linearGradient>
             <linearGradient id="ks-amber" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ff9d3b" />
-              <stop offset="50%" stop-color="#e87d1e" />
-              <stop offset="100%" stop-color="#b8590b" />
+              <stop offset="0%" stop-color="#8cbce6" />
+              <stop offset="50%" stop-color="#5b9bd5" />
+              <stop offset="100%" stop-color="#36699c" />
             </linearGradient>
           </defs>
           <!-- Slanted geometric emblem / speed-lines -->
@@ -148,22 +150,18 @@
           <!-- Crisp horizontal tactical underline -->
           <polygon points="44,35 304,35 299,38 44,38" fill="url(#ks-amber)" />
           <!-- Tracked-out corporate subtitle: SOLUTIONS -->
-          <text x="46" y="51" font-family="JetBrains Mono, Inter, sans-serif" font-weight="700" font-size="11.5" letter-spacing="9.2" fill="#e87d1e">SOLUTIONS</text>
+          <text x="46" y="51" font-family="JetBrains Mono, Inter, sans-serif" font-weight="700" font-size="11.5" letter-spacing="9.2" fill="#5b9bd5">SOLUTIONS</text>
           <!-- Subtle right-edge tech accent bars -->
-          <rect x="278" y="13" width="26" height="3" fill="#e87d1e" opacity="0.9" />
+          <rect x="278" y="13" width="26" height="3" fill="#5b9bd5" opacity="0.9" />
           <rect x="288" y="19" width="16" height="2" fill="#9aa5b1" opacity="0.7" />
         </svg>
         <div class="hidden sm:flex flex-col leading-tight border-l border-sc-border pl-3">
-          <span class="font-mono text-[10px] font-bold text-sc-text uppercase tracking-widest">Sven Co-op Models</span>
-          <span class="font-mono text-[9px] text-sc-muted uppercase tracking-widest">GoldSrc .MDL Archive</span>
+          <span class="font-mono text-sm font-bold text-sc-text uppercase tracking-widest">Sven Co-op Models</span>
+          <span class="font-mono text-[11px] text-sc-muted uppercase tracking-widest">GoldSrc .MDL Archive</span>
         </div>
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <span class="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded bg-sc-olive/25 border border-sc-oliveLight/40 font-mono text-[11px] text-sc-oliveLight">
-          <span class="w-1.5 h-1.5 rounded-full bg-sc-oliveLight animate-pulse"></span>
-          Curated by Kentou &bull; Pure .MDL Packs
-        </span>
       </div>
     </div>
   </header>
@@ -183,33 +181,21 @@
       </h1>
 
       <!-- Short Witty No-Censorship Subtitle -->
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-sc-muted leading-relaxed mb-7">
-        Just custom Sven Co-op <span class="text-sc-amber font-mono font-semibold">.MDL</span> packs—built with whatever tools get the job done.
-      </p>
+      <figure class="max-w-2xl mx-auto mb-7">
+        <blockquote class="text-sm sm:text-base text-sc-muted italic leading-relaxed">
+          "Tech moves on, and refusing to adapt doesn't make you pure—it just holds you back. While some stay stuck policing how others create, this archive is my way out of that stagnation. No tool makes art on its own; there's always a person behind the vision, patience, and execution. Leave the gatekeeping behind, embrace the future, and work on yourself. Dimming someone else's light won't make you shine brighter."
+        </blockquote>
+        <figcaption class="mt-2 font-mono text-sm font-semibold text-sc-amber">- Kentou</figcaption>
+      </figure>
 
-      <!-- Filter Pills & Search -->
-      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 bg-sc-surface p-2 rounded-xl border border-sc-border shadow-xl">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5" id="filter-bar">
-          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-bold bg-sc-amber text-black transition-all">
-            All Models
-          </button>
-          <button data-filter="trailer" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold text-sc-muted hover:bg-sc-card hover:text-white transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-film text-sc-amber"></i> Trailer
-          </button>
-          <button data-filter="high-detail" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold text-sc-muted hover:bg-sc-card hover:text-white transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-cubes text-sc-oliveLight"></i> High-Detail
-          </button>
-          <button data-filter="custom-sfx" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold text-sc-muted hover:bg-sc-card hover:text-white transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-volume-high text-sc-oliveLight"></i> Custom SFX
-          </button>
-        </div>
-
-        <div class="relative w-full sm:w-60">
+      <!-- Search -->
+      <div class="max-w-md mx-auto bg-sc-surface p-2 rounded-xl border border-sc-border shadow-xl">
+        <div class="relative w-full">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sc-muted text-xs"></i>
           <input
             id="search-input"
             type="text"
-            placeholder="Search .mdl packs..."
+            placeholder="Search"
             class="w-full pl-8 pr-3 py-2 rounded-lg bg-sc-bg border border-sc-border text-xs text-white placeholder-sc-muted focus:outline-none focus:border-sc-amber font-mono"
           />
         </div>
@@ -252,9 +238,9 @@
       <div class="flex items-center gap-3">
         <!-- Subtle Kentou Solutions Footer Badge -->
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 34" class="h-6 w-auto opacity-80" role="img" aria-label="Kentou Solutions">
-          <polygon points="2,6 13,6 8,28 0,28" fill="#e87d1e" />
+          <polygon points="2,6 13,6 8,28 0,28" fill="#5b9bd5" />
           <text x="20" y="19" font-family="Barlow Condensed, Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="3.5" fill="#eceff1">KENTOU</text>
-          <rect x="20" y="21" width="165" height="1.5" fill="#e87d1e" opacity="0.85" />
+          <rect x="20" y="21" width="165" height="1.5" fill="#5b9bd5" opacity="0.85" />
           <text x="21" y="31" font-family="JetBrains Mono, Inter, sans-serif" font-weight="700" font-size="7.5" letter-spacing="6" fill="#9aa5b1">SOLUTIONS</text>
         </svg>
       </div>
@@ -297,7 +283,7 @@
                 <span class="px-2 py-1 rounded bg-black/70 border border-sc-border font-mono text-[10px] text-sc-amber">
                   <i class="fa-solid fa-cube mr-1"></i> 3D VIEWPORT
                 </span>
-                <span id="hud-anim-label" class="px-2 py-1 rounded bg-black/70 border border-sc-border font-mono text-[10px] text-sc-oliveLight">
+                <span id="hud-anim-label" class="hidden px-2 py-1 rounded bg-black/70 border border-sc-border font-mono text-[10px] text-sc-oliveLight">
                   IDLE
                 </span>
               </div>
@@ -426,7 +412,7 @@
         thumbnail: './assets/imgs/hp_malfoid_by_kentou.jpg',
         gallery: ['./assets/imgs/hp_malfoid_by_kentou.jpg', './assets/previews/hp_malfoid_01.jpg', './assets/previews/hp_malfoid_02.jpg', './assets/previews/hp_malfoid_03.jpg', './assets/previews/hp_malfoid_04.jpg', './assets/previews/hp_malfoid_05.jpg'],
         trailerUrl: 'https://www.youtube.com/embed/GNfOodl7zX0',
-        accentColor: 0xe87d1e,
+        accentColor: 0x5b9bd5,
         secondaryColor: 0x4d5d40,
         tags: ['witch', 'hogwarts', 'magic', 'wizard', 'fantasy'],
         categories: ['trailer'],
@@ -451,7 +437,7 @@
         thumbnail: './assets/imgs/superior_ironman_by_kentou.png',
         gallery: ['./assets/imgs/superior_ironman_by_kentou.png', './assets/previews/sup_iron_01.png', './assets/previews/sup_iron_02.png', './assets/previews/sup_iron_03.png', './assets/previews/sup_iron_04.png', './assets/previews/sup_iron_05.png', './assets/previews/sup_iron_06.png'],
         trailerUrl: 'https://www.youtube.com/embed/to0bYhJIZ-o',
-        accentColor: 0xe87d1e,
+        accentColor: 0x5b9bd5,
         secondaryColor: 0x4d5d40,
         tags: ['iron man', 'superior', 'marvel', 'armor', 'sci-fi'],
         categories: ['trailer'],
@@ -528,7 +514,7 @@
             <img
               src="${model.thumbnail}"
               alt="${model.name}"
-              onerror="this.src='https://placehold.co/640x400/181b1f/e87d1e?text=PREVIEW+UNAVAILABLE'"
+              onerror="this.src='https://placehold.co/640x400/181b1f/5b9bd5?text=PREVIEW+UNAVAILABLE'"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
@@ -541,10 +527,9 @@
           <div class="p-4 flex-1 flex flex-col">
             <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white leading-tight mb-2">${model.name}</h3>
 
-            <!-- Quick Tags (Polycount, Size, Version) -->
+            <!-- Quick Tags (Animaciones, Tris, Formato) -->
             <div class="flex flex-wrap gap-1.5 mb-4">
-              <span class="px-2 py-0.5 rounded bg-sc-bg border border-sc-border font-mono text-[10px] text-sc-muted">${model.specs.polycount}</span>
-              <span class="px-2 py-0.5 rounded bg-sc-bg border border-sc-border font-mono text-[10px] text-sc-muted">${model.specs.fileSize}</span>
+              ${model.stats ? `<span class="px-2 py-0.5 rounded bg-sc-bg border border-sc-border font-mono text-[10px] text-sc-muted">${model.stats.sizeMB} MB - ${model.stats.tris} tris</span>` : ''}
               <span class="px-2 py-0.5 rounded bg-sc-olive/20 border border-sc-oliveLight/40 font-mono text-[10px] text-sc-oliveLight">.MDL</span>
             </div>
 
@@ -785,12 +770,12 @@
       renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
 
       // GoldSrc tactical grid floor
-      const grid = new THREE.GridHelper(10, 20, 0xe87d1e, 0x242a30);
+      const grid = new THREE.GridHelper(10, 20, 0x5b9bd5, 0x242a30);
       scene.add(grid);
 
       // Lights (Amber key + Olive rim)
       scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-      const keyLight = new THREE.DirectionalLight(0xffaa55, 1.3);
+      const keyLight = new THREE.DirectionalLight(0x8cbce6, 1.3);
       keyLight.position.set(4, 7, 5);
       scene.add(keyLight);
       const rimLight = new THREE.DirectionalLight(0x88aa77, 0.85);
@@ -801,9 +786,9 @@
       rigGroup = new THREE.Group();
       scene.add(rigGroup);
 
-      const accentMat = new THREE.MeshStandardMaterial({ color: 0xe87d1e, roughness: 0.4, metalness: 0.45 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x5b9bd5, roughness: 0.4, metalness: 0.45 });
       const armorMat = new THREE.MeshStandardMaterial({ color: 0x4d5d40, roughness: 0.55, metalness: 0.35 });
-      const visorMat = new THREE.MeshStandardMaterial({ color: 0xffaa33, emissive: 0xe87d1e, emissiveIntensity: 0.65, roughness: 0.15 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0x5b9bd5, emissive: 0x5b9bd5, emissiveIntensity: 0.65, roughness: 0.15 });
       joints.materials = { accentMat, armorMat, visorMat };
 
       const pelvis = new THREE.Group();
@@ -1049,5 +1034,691 @@
     });
   </script>
 <script src="mdlviewer.js"></script>
+<script>
+/* ==========================================================================
+ *  MODEL STATS: read straight from the .rar / .zip set in each downloadUrl
+ * ========================================================================== */
+(() => {
+  const UNRAR = 'https://cdn.jsdelivr.net/npm/node-unrar-js@2.0.2';
+  const JSZIP = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+
+  // GoldSrc .mdl v10: sequences + triangles of the default body
+  function readMdl(bytes) {
+    if (bytes.byteLength < 244) return null;
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const int = o => v.getInt32(o, true);
+    if (int(0) !== 0x54534449 || int(4) !== 10) return null; // "IDST", version 10
+    const animations = int(164);
+    const parts = int(204), partIndex = int(208);
+    let tris = 0;
+    for (let b = 0; b < parts; b++) {
+      const part = partIndex + b * 76;
+      if (int(part + 64) < 1) continue;
+      const model = int(part + 72); // first submodel of each bodypart
+      const meshes = int(model + 72), meshIndex = int(model + 76);
+      for (let m = 0; m < meshes; m++) {
+        let o = int(meshIndex + m * 20 + 4); // triangle strips / fans
+        for (let n = v.getInt16(o, true); n !== 0; n = v.getInt16(o, true)) {
+          tris += Math.abs(n) - 2;
+          o += 2 + Math.abs(n) * 8;
+        }
+      }
+    }
+    return { animations, tris };
+  }
+
+  async function mdlFiles(url, data) {
+    if (url.toLowerCase().endsWith('.zip')) {
+      const { default: JSZip } = await import(JSZIP);
+      const zip = await JSZip.loadAsync(data);
+      return Promise.all(zip.file(/\.mdl$/i).map(f => f.async('uint8array')));
+    }
+    const { createExtractorFromData } = await import(UNRAR + '/+esm');
+    const wasmBinary = await (await fetch(UNRAR + '/esm/js/unrar.wasm')).arrayBuffer();
+    const extractor = await createExtractorFromData({ wasmBinary, data });
+    const { files } = extractor.extract({ files: h => /\.mdl$/i.test(h.name) });
+    return [...files].map(f => f.extraction).filter(Boolean);
+  }
+
+  async function loadStats(model) {
+    const url = model.downloadUrl;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    const data = await res.arrayBuffer();
+    const sizeMB = (data.byteLength / 1048576).toFixed(1); // weight of the .rar / .zip
+    const found = (await mdlFiles(url, data)).map(readMdl).filter(Boolean);
+    // A pack may carry extra .mdl files (textures, etc.): keep the one with most triangles
+    const best = found.sort((a, b) => b.tris - a.tris)[0];
+    if (!best) throw new Error(`No readable .mdl inside ${url}`);
+    model.stats = { ...best, sizeMB };
+    renderGrid();
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    for (const model of MODELS) {
+      try { await loadStats(model); }
+      catch (err) { console.warn('Model stats:', model.name, err); }
+    }
+  });
+
+})();
+</script>
+<script>
+/*I18N_START*/
+const I18N = {
+ "Sven Co-op Models": {
+  "es": "Models de Sven Co-op",
+  "pt": "Models de Sven Co-op",
+  "ru": "Модели для Sven Co-op",
+  "tr": "Sven Co-op modelleri",
+  "zh": "Sven Co-op 模型",
+  "uk": "Моделі для Sven Co-op",
+  "fr": "Modèles Sven Co-op",
+  "de": "Sven-Co-op-Modelle",
+  "ko": "Sven Co-op 모델",
+  "ja": "Sven Co-op モデル"
+ },
+ "GoldSrc .MDL Archive": {
+  "es": "Archivo .MDL de GoldSrc",
+  "pt": "Arquivo .MDL GoldSrc",
+  "ru": "Архив .MDL для GoldSrc",
+  "tr": "GoldSrc .MDL arşivi",
+  "zh": "GoldSrc .MDL 资源库",
+  "uk": "Архів .MDL для GoldSrc",
+  "fr": "Archive .MDL GoldSrc",
+  "de": "GoldSrc-.MDL-Archiv",
+  "ko": "GoldSrc .MDL 아카이브",
+  "ja": "GoldSrc .MDL アーカイブ"
+ },
+ "Curated by Kentou • Pure .MDL Packs": {
+  "es": "Seleccionado por Kentou • Packs .MDL puros"
+ },
+ "Playermodel Releases": {
+  "es": "Playermodels publicados",
+  "pt": "Lançamentos de playermodels",
+  "ru": "Выпущенные модели игроков",
+  "tr": "Yayınlanan oyuncu modelleri",
+  "zh": "玩家模型发布",
+  "uk": "Випущені моделі гравців",
+  "fr": "Modèles de joueur publiés",
+  "de": "Veröffentlichte Spielermodelle",
+  "ko": "플레이어 모델 공개작",
+  "ja": "公開プレイヤーモデル"
+ },
+ "TOTAL": {
+  "es": "TOTAL",
+  "pt": "TOTAL",
+  "ru": "ВСЕГО",
+  "tr": "TOPLAM",
+  "zh": "总计",
+  "uk": "УСЬОГО",
+  "fr": "TOTAL",
+  "de": "GESAMT",
+  "ko": "전체",
+  "ja": "合計"
+ },
+ "Showing {n} model": {
+  "es": "Mostrando {n} model",
+  "pt": "Mostrando {n} model",
+  "ru": "Показано моделей: {n}",
+  "tr": "{n} model gösteriliyor",
+  "zh": "显示 {n} 个模型",
+  "uk": "Показано моделей: {n}",
+  "fr": "{n} modèle affiché",
+  "de": "{n} Modell angezeigt",
+  "ko": "모델 {n}개 표시 중",
+  "ja": "{n} 件のモデルを表示中"
+ },
+ "Showing {n} models": {
+  "es": "Mostrando {n} models",
+  "pt": "Mostrando {n} models",
+  "ru": "Показано моделей: {n}",
+  "tr": "{n} model gösteriliyor",
+  "zh": "显示 {n} 个模型",
+  "uk": "Показано моделей: {n}",
+  "fr": "{n} modèles affichés",
+  "de": "{n} Modelle angezeigt",
+  "ko": "모델 {n}개 표시 중",
+  "ja": "{n} 件のモデルを表示中"
+ },
+ "Search": {
+  "es": "Buscar",
+  "pt": "Buscar",
+  "ru": "Поиск",
+  "tr": "Ara",
+  "zh": "搜索",
+  "uk": "Пошук",
+  "fr": "Rechercher",
+  "de": "Suchen",
+  "ko": "검색",
+  "ja": "検索"
+ },
+ "No models match your filter": {
+  "es": "Ningún model coincide con la búsqueda",
+  "pt": "Nenhum model corresponde ao filtro",
+  "ru": "Нет подходящих моделей",
+  "tr": "Filtreye uyan model yok",
+  "zh": "没有符合条件的模型",
+  "uk": "Немає відповідних моделей",
+  "fr": "Aucun modèle ne correspond",
+  "de": "Keine passenden Modelle",
+  "ko": "조건에 맞는 모델이 없습니다",
+  "ja": "条件に合うモデルがありません"
+ },
+ "Try clearing your search or switching categories.": {
+  "es": "Borrá la búsqueda o cambiá de categoría.",
+  "pt": "Limpe a busca ou mude de categoria.",
+  "ru": "Очистите поиск или смените категорию.",
+  "tr": "Aramayı temizleyin veya kategoriyi değiştirin.",
+  "zh": "请清除搜索内容或切换分类。",
+  "uk": "Очистьте пошук або змініть категорію.",
+  "fr": "Effacez la recherche ou changez de catégorie.",
+  "de": "Suche leeren oder Kategorie wechseln.",
+  "ko": "검색어를 지우거나 카테고리를 바꿔 보세요.",
+  "ja": "検索を消去するか、カテゴリを変更してください。"
+ },
+ "Show All Models": {
+  "es": "Ver todos los models",
+  "pt": "Mostrar todos os models",
+  "ru": "Показать все модели",
+  "tr": "Tüm modelleri göster",
+  "zh": "显示全部模型",
+  "uk": "Показати всі моделі",
+  "fr": "Afficher tous les modèles",
+  "de": "Alle Modelle anzeigen",
+  "ko": "모든 모델 보기",
+  "ja": "すべてのモデルを表示"
+ },
+ "Format:": {
+  "es": "Formato:",
+  "pt": "Formato:",
+  "ru": "Формат:",
+  "tr": "Biçim:",
+  "zh": "格式：",
+  "uk": "Формат:",
+  "fr": "Format :",
+  "de": "Format:",
+  "ko": "형식:",
+  "ja": "形式："
+ },
+ "Download": {
+  "es": "Descargar",
+  "pt": "Baixar",
+  "ru": "Скачать",
+  "tr": "İndir",
+  "zh": "下载",
+  "uk": "Завантажити",
+  "fr": "Télécharger",
+  "de": "Herunterladen",
+  "ko": "다운로드",
+  "ja": "ダウンロード"
+ },
+ "Download .ZIP / .MDL": {
+  "es": "Descargar .ZIP / .MDL",
+  "pt": "Baixar .ZIP / .MDL",
+  "ru": "Скачать .ZIP / .MDL",
+  "tr": ".ZIP / .MDL indir",
+  "zh": "下载 .ZIP / .MDL",
+  "uk": "Завантажити .ZIP / .MDL",
+  "fr": "Télécharger .ZIP / .MDL",
+  "de": ".ZIP / .MDL herunterladen",
+  "ko": ".ZIP / .MDL 다운로드",
+  "ja": ".ZIP / .MDL をダウンロード"
+ },
+ "Screenshots": {
+  "es": "Capturas",
+  "pt": "Capturas de tela",
+  "ru": "Скриншоты",
+  "tr": "Ekran görüntüleri",
+  "zh": "截图",
+  "uk": "Знімки екрана",
+  "fr": "Captures d’écran",
+  "de": "Screenshots",
+  "ko": "스크린샷",
+  "ja": "スクリーンショット"
+ },
+ "Backstory": {
+  "es": "Historia",
+  "pt": "História",
+  "ru": "Предыстория",
+  "tr": "Arka plan hikâyesi",
+  "zh": "背景故事",
+  "uk": "Передісторія",
+  "fr": "Histoire",
+  "de": "Hintergrundgeschichte",
+  "ko": "배경 이야기",
+  "ja": "バックストーリー"
+ },
+ "Trivia": {
+  "es": "Curiosidades",
+  "pt": "Curiosidades",
+  "ru": "Интересные факты",
+  "tr": "İlginç bilgiler",
+  "zh": "趣闻",
+  "uk": "Цікаві факти",
+  "fr": "Anecdotes",
+  "de": "Wissenswertes",
+  "ko": "뒷이야기",
+  "ja": "豆知識"
+ },
+ "Install:": {
+  "es": "Instalación:",
+  "pt": "Instalação:",
+  "ru": "Установка:",
+  "tr": "Kurulum:",
+  "zh": "安装位置：",
+  "uk": "Встановлення:",
+  "fr": "Installation :",
+  "de": "Installation:",
+  "ko": "설치 위치:",
+  "ja": "インストール先："
+ },
+ "Path": {
+  "es": "Ruta",
+  "pt": "Caminho",
+  "ru": "Путь",
+  "tr": "Yol",
+  "zh": "路径",
+  "uk": "Шлях",
+  "fr": "Chemin",
+  "de": "Pfad",
+  "ko": "경로",
+  "ja": "パス"
+ },
+ "Idle": {
+  "es": "Quieto",
+  "pt": "Parado",
+  "ru": "Покой",
+  "tr": "Bekleme",
+  "zh": "待机",
+  "uk": "Спокій",
+  "fr": "Repos",
+  "de": "Ruhe",
+  "ko": "대기",
+  "ja": "待機"
+ },
+ "Walk": {
+  "es": "Caminar",
+  "pt": "Andar",
+  "ru": "Ходьба",
+  "tr": "Yürüme",
+  "zh": "行走",
+  "uk": "Ходьба",
+  "fr": "Marche",
+  "de": "Gehen",
+  "ko": "걷기",
+  "ja": "歩く"
+ },
+ "Run": {
+  "es": "Correr",
+  "pt": "Correr",
+  "ru": "Бег",
+  "tr": "Koşma",
+  "zh": "奔跑",
+  "uk": "Біг",
+  "fr": "Course",
+  "de": "Rennen",
+  "ko": "달리기",
+  "ja": "走る"
+ },
+ "Crouch": {
+  "es": "Agacharse",
+  "pt": "Agachar",
+  "ru": "Присесть",
+  "tr": "Çömelme",
+  "zh": "下蹲",
+  "uk": "Присісти",
+  "fr": "Accroupi",
+  "de": "Ducken",
+  "ko": "앉기",
+  "ja": "しゃがむ"
+ },
+ "Shoot": {
+  "es": "Disparar",
+  "pt": "Atirar",
+  "ru": "Стрельба",
+  "tr": "Ateş etme",
+  "zh": "射击",
+  "uk": "Стрільба",
+  "fr": "Tir",
+  "de": "Schießen",
+  "ko": "사격",
+  "ja": "撃つ"
+ },
+ "Die": {
+  "es": "Morir",
+  "pt": "Morrer",
+  "ru": "Смерть",
+  "tr": "Ölme",
+  "zh": "死亡",
+  "uk": "Смерть",
+  "fr": "Mort",
+  "de": "Sterben",
+  "ko": "사망",
+  "ja": "死亡"
+ },
+ "Wire": {
+  "es": "Malla",
+  "pt": "Malha",
+  "ru": "Каркас",
+  "tr": "Tel kafes",
+  "zh": "线框",
+  "uk": "Каркас",
+  "fr": "Filaire",
+  "de": "Gitter",
+  "ko": "와이어",
+  "ja": "ワイヤー"
+ },
+ "3D VIEWPORT": {
+  "es": "VISTA 3D",
+  "pt": "VISÃO 3D",
+  "ru": "3D-ПРОСМОТР",
+  "tr": "3D GÖRÜNÜM",
+  "zh": "3D 视图",
+  "uk": "3D-ПЕРЕГЛЯД",
+  "fr": "VUE 3D",
+  "de": "3D-ANSICHT",
+  "ko": "3D 보기",
+  "ja": "3D ビュー"
+ },
+ "Drag to rotate • Scroll to zoom": {
+  "es": "Arrastrá para girar • Rueda para zoom",
+  "pt": "Arraste para girar • Role para zoom",
+  "ru": "Перетащите для вращения • Колесо для масштаба",
+  "tr": "Döndürmek için sürükle • Yakınlaştırmak için kaydır",
+  "zh": "拖动旋转 • 滚轮缩放",
+  "uk": "Перетягніть для обертання • Коліщатко для масштабу",
+  "fr": "Glissez pour tourner • Molette pour zoomer",
+  "de": "Ziehen zum Drehen • Scrollen zum Zoomen",
+  "ko": "드래그하여 회전 • 스크롤하여 확대",
+  "ja": "ドラッグで回転 • スクロールで拡大縮小"
+ },
+ "Toggle Wireframe": {
+  "es": "Ver malla",
+  "pt": "Alternar malha",
+  "ru": "Показать каркас",
+  "tr": "Tel kafesi aç/kapat",
+  "zh": "切换线框",
+  "uk": "Показати каркас",
+  "fr": "Activer le mode filaire",
+  "de": "Drahtgitter umschalten",
+  "ko": "와이어프레임 전환",
+  "ja": "ワイヤーフレーム切替"
+ },
+ "Reset Camera": {
+  "es": "Restablecer cámara",
+  "pt": "Redefinir câmera",
+  "ru": "Сбросить камеру",
+  "tr": "Kamerayı sıfırla",
+  "zh": "重置视角",
+  "uk": "Скинути камеру",
+  "fr": "Réinitialiser la caméra",
+  "de": "Kamera zurücksetzen",
+  "ko": "카메라 초기화",
+  "ja": "カメラをリセット"
+ },
+ "Close (Esc)": {
+  "es": "Cerrar (Esc)",
+  "pt": "Fechar (Esc)",
+  "ru": "Закрыть (Esc)",
+  "tr": "Kapat (Esc)",
+  "zh": "关闭 (Esc)",
+  "uk": "Закрити (Esc)",
+  "fr": "Fermer (Échap)",
+  "de": "Schließen (Esc)",
+  "ko": "닫기 (Esc)",
+  "ja": "閉じる (Esc)"
+ },
+ "{n} animations": {
+  "es": "{n} animaciones",
+  "pt": "{n} animações",
+  "ru": "Анимаций: {n}",
+  "tr": "{n} animasyon",
+  "zh": "{n} 个动画",
+  "uk": "Анімацій: {n}",
+  "fr": "{n} animations",
+  "de": "{n} Animationen",
+  "ko": "애니메이션 {n}개",
+  "ja": "アニメーション {n} 個"
+ },
+ "Downloading {n}...": {
+  "es": "Descargando {n}...",
+  "pt": "Baixando {n}...",
+  "ru": "Загрузка {n}...",
+  "tr": "{n} indiriliyor...",
+  "zh": "正在下载 {n}...",
+  "uk": "Завантаження {n}...",
+  "fr": "Téléchargement de {n}...",
+  "de": "{n} wird heruntergeladen...",
+  "ko": "{n} 다운로드 중...",
+  "ja": "{n} をダウンロード中..."
+ },
+ "Install path copied to clipboard!": {
+  "es": "¡Ruta de instalación copiada!",
+  "pt": "Caminho de instalação copiado!",
+  "ru": "Путь установки скопирован!",
+  "tr": "Kurulum yolu kopyalandı!",
+  "zh": "安装路径已复制！",
+  "uk": "Шлях встановлення скопійовано!",
+  "fr": "Chemin d’installation copié !",
+  "de": "Installationspfad kopiert!",
+  "ko": "설치 경로가 복사되었습니다!",
+  "ja": "インストール先のパスをコピーしました！"
+ },
+ "\"Tech moves on, and refusing to adapt doesn't make you pure—it just holds you back. While some stay stuck policing how others create, this archive is my way out of that stagnation. No tool makes art on its own; there's always a person behind the vision, patience, and execution. Leave the gatekeeping behind, embrace the future, and work on yourself. Dimming someone else's light won't make you shine brighter.\"": {
+  "es": "\"La tecnología avanza, y negarse a adaptarse no te hace puro: solo te frena. Mientras algunos se quedan estancados vigilando cómo crean los demás, este archivo es mi forma de salir de ese estancamiento. Ninguna herramienta hace arte por sí sola; siempre hay una persona detrás de la visión, la paciencia y la ejecución. Deja atrás el elitismo, abraza el futuro y trabaja en ti mismo. Apagar la luz de otro no te hará brillar más.\"",
+  "pt": "\"A tecnologia avança, e se recusar a se adaptar não torna você mais puro: só atrasa você. Enquanto alguns continuam fiscalizando como os outros criam, este arquivo é minha saída dessa estagnação. Nenhuma ferramenta faz arte sozinha; há sempre uma pessoa por trás da visão, da paciência e da execução. Deixe o elitismo para trás, abrace o futuro e trabalhe em si mesmo. Apagar a luz de outra pessoa não fará você brilhar mais.\"",
+  "ru": "«Технологии идут вперёд, и отказ приспосабливаться не делает тебя чище — он лишь тормозит тебя. Пока одни следят за тем, как творят другие, этот архив — мой выход из застоя. Ни один инструмент не создаёт искусство сам: за замыслом, терпением и исполнением всегда стоит человек. Оставь снобизм позади, прими будущее и работай над собой. Приглушив чужой свет, ярче сиять не станешь».",
+  "tr": "\"Teknoloji ilerliyor ve uyum sağlamayı reddetmek seni daha saf yapmaz, sadece geride tutar. Bazıları başkalarının nasıl ürettiğini denetlemeye takılıp kalırken, bu arşiv benim o durgunluktan çıkış yolum. Hiçbir araç tek başına sanat yapmaz; vizyonun, sabrın ve uygulamanın arkasında her zaman bir insan vardır. Kapı bekçiliğini bırak, geleceği kucakla ve kendin üzerinde çalış. Başkasının ışığını kısmak seni daha parlak yapmaz.\"",
+  "zh": "“技术在前进，拒绝适应并不会让你更纯粹，只会让你停滞不前。当一些人还在忙着管别人怎样创作时，这个资源库就是我走出停滞的方式。没有任何工具能独自创造艺术；构想、耐心和执行的背后永远是人。放下门户之见，拥抱未来，提升自己。让别人的光变暗，并不会让你更耀眼。”",
+  "uk": "«Технології рухаються вперед, і відмова пристосовуватися не робить тебе чистішим — вона лише гальмує тебе. Поки дехто стежить за тим, як творять інші, цей архів — мій вихід із застою. Жоден інструмент не створює мистецтво сам: за задумом, терпінням і виконанням завжди стоїть людина. Облиш зверхність, прийми майбутнє й працюй над собою. Пригасивши чуже світло, яскравіше не засяєш».",
+  "fr": "« La technologie avance, et refuser de s’adapter ne vous rend pas plus pur : cela vous freine, c’est tout. Pendant que certains surveillent la façon dont les autres créent, cette archive est ma manière de sortir de cette stagnation. Aucun outil ne fait de l’art tout seul ; il y a toujours une personne derrière la vision, la patience et l’exécution. Laissez l’élitisme derrière vous, embrassez l’avenir et travaillez sur vous-même. Éteindre la lumière d’un autre ne vous fera pas briller davantage. »",
+  "de": "„Die Technik entwickelt sich weiter, und sich der Anpassung zu verweigern macht dich nicht reiner – es bremst dich nur. Während manche überwachen, wie andere etwas erschaffen, ist dieses Archiv mein Weg aus diesem Stillstand. Kein Werkzeug macht von allein Kunst; hinter Vision, Geduld und Umsetzung steht immer ein Mensch. Lass das Gatekeeping hinter dir, begrüße die Zukunft und arbeite an dir selbst. Das Licht eines anderen zu dimmen lässt dich nicht heller strahlen.“",
+  "ko": "“기술은 앞으로 나아가며, 적응을 거부한다고 더 순수해지는 것은 아닙니다. 발목만 잡힐 뿐입니다. 누군가는 남이 어떻게 창작하는지 감시하는 데 머물러 있지만, 이 아카이브는 그 정체에서 벗어나는 나의 길입니다. 어떤 도구도 혼자서 예술을 만들지 않습니다. 비전과 인내, 실행 뒤에는 언제나 사람이 있습니다. 텃세는 버리고 미래를 받아들이며 자신을 가꾸세요. 남의 빛을 흐리게 한다고 내가 더 빛나는 것은 아닙니다.”",
+  "ja": "「技術は進み続けます。適応を拒んでも純粋になれるわけではなく、ただ足を止めるだけです。他人の作り方を取り締まることに留まる人もいますが、このアーカイブは私がその停滞から抜け出す道です。どんな道具も、それだけでは芸術を生みません。構想、忍耐、実行の裏には必ず人がいます。排他的な態度は捨て、未来を受け入れ、自分を磨きましょう。他人の光を弱めても、自分がより輝くわけではありません。」"
+ },
+ "View Info & 3D": {
+  "es": "Ver info y 3D",
+  "pt": "Ver info e 3D",
+  "ru": "Инфо и 3D",
+  "tr": "Bilgi ve 3D",
+  "zh": "详情与 3D",
+  "uk": "Інфо та 3D",
+  "fr": "Infos et 3D",
+  "de": "Info & 3D",
+  "ko": "정보 및 3D",
+  "ja": "詳細と3D",
+  "en": "View Info & 3D"
+ },
+ "Render 3D": {
+  "es": "Renderizar 3D",
+  "pt": "Renderizar 3D",
+  "ru": "3D-рендер",
+  "tr": "3D görüntüle",
+  "zh": "3D 渲染",
+  "uk": "3D-рендер",
+  "fr": "Rendu 3D",
+  "de": "3D rendern",
+  "ko": "3D 렌더링",
+  "ja": "3D表示",
+  "en": "Render 3D"
+ },
+ "Wireframe": {
+  "es": "Malla",
+  "pt": "Malha",
+  "ru": "Каркас",
+  "tr": "Tel kafes",
+  "zh": "线框",
+  "uk": "Каркас",
+  "fr": "Filaire",
+  "de": "Drahtgitter",
+  "ko": "와이어프레임",
+  "ja": "ワイヤーフレーム",
+  "en": "Wireframe"
+ },
+ "Top/Bottom color: NO": {
+  "es": "Color superior/inferior: NO",
+  "pt": "Cor superior/inferior: NÃO",
+  "ru": "Цвет верха/низа: НЕТ",
+  "tr": "Üst/alt renk: YOK",
+  "zh": "上/下身颜色：否",
+  "uk": "Колір верху/низу: НІ",
+  "fr": "Couleur haut/bas : NON",
+  "de": "Farbe oben/unten: NEIN",
+  "ko": "상의/하의 색상: 아니요",
+  "ja": "上下の色変更：なし",
+  "en": "Top/Bottom color: NO"
+ },
+ "Top/Bottom color: YES": {
+  "es": "Color superior/inferior: SÍ",
+  "pt": "Cor superior/inferior: SIM",
+  "ru": "Цвет верха/низа: ДА",
+  "tr": "Üst/alt renk: VAR",
+  "zh": "上/下身颜色：是",
+  "uk": "Колір верху/низу: ТАК",
+  "fr": "Couleur haut/bas : OUI",
+  "de": "Farbe oben/unten: JA",
+  "ko": "상의/하의 색상: 예",
+  "ja": "上下の色変更：あり",
+  "en": "Top/Bottom color: YES"
+ },
+ "Top/Bottom color:": {
+  "es": "Color superior/inferior:",
+  "pt": "Cor superior/inferior:",
+  "ru": "Цвет верха/низа:",
+  "tr": "Üst/alt renk:",
+  "zh": "上/下身颜色：",
+  "uk": "Колір верху/низу:",
+  "fr": "Couleur haut/bas :",
+  "de": "Farbe oben/unten:",
+  "ko": "상의/하의 색상:",
+  "ja": "上下の色変更：",
+  "en": "Top/Bottom color:"
+ },
+ "Animación:": {
+  "es": "Animación:",
+  "pt": "Animação:",
+  "ru": "Анимация:",
+  "tr": "Animasyon:",
+  "zh": "动画：",
+  "uk": "Анімація:",
+  "fr": "Animation :",
+  "de": "Animation:",
+  "ko": "애니메이션:",
+  "ja": "アニメーション：",
+  "en": "Animation:"
+ },
+ "{n} animations - {n} tris": {
+  "es": "{n} animaciones - {n} triángulos",
+  "pt": "{n} animações - {n} triângulos",
+  "ru": "Анимаций: {n} - треугольников: {n}",
+  "tr": "{n} animasyon - {n} üçgen",
+  "zh": "{n} 个动画 - {n} 个三角面",
+  "uk": "Анімацій: {n} - трикутників: {n}",
+  "fr": "{n} animations - {n} triangles",
+  "de": "{n} Animationen - {n} Dreiecke",
+  "ko": "애니메이션 {n}개 - 삼각형 {n}개",
+  "ja": "アニメーション {n} 個 - {n} ポリゴン",
+  "en": "{n} animations - {n} tris"
+ },
+ "{n} - {n} tris": {
+  "es": "{n} - {n} triángulos",
+  "pt": "{n} - {n} triângulos",
+  "ru": "{n} - треугольников: {n}",
+  "tr": "{n} - {n} üçgen",
+  "zh": "{n} - {n} 个三角面",
+  "uk": "{n} - трикутників: {n}",
+  "fr": "{n} - {n} triangles",
+  "de": "{n} - {n} Dreiecke",
+  "ko": "{n} - 삼각형 {n}개",
+  "ja": "{n} - {n} ポリゴン",
+  "en": "{n} - {n} tris"
+ },
+ "{n} tris": {
+  "es": "{n} triángulos",
+  "pt": "{n} triângulos",
+  "ru": "Треугольников: {n}",
+  "tr": "{n} üçgen",
+  "zh": "{n} 个三角面",
+  "uk": "Трикутників: {n}",
+  "fr": "{n} triangles",
+  "de": "{n} Dreiecke",
+  "ko": "삼각형 {n}개",
+  "ja": "{n} ポリゴン",
+  "en": "{n} tris"
+ }
+};
+/*I18N_END*/
+
+(() => {
+  const NAMES = {en:'English',es:'Español',pt:'Português',ru:'Русский',tr:'Türkçe',zh:'简体中文',uk:'Українська',fr:'Français',de:'Deutsch',ko:'한국어',ja:'日本語'};
+  const dict = {...I18N};
+  MODELS.forEach(m => ['tagline','lore','trivia'].forEach(k => {
+    if (!m[k]) return;
+    const row = dict[m[k].replace(/\s+/g,' ').trim()] = {};
+    Object.keys(NAMES).forEach(l => row[l] = m[k + '_' + l]);
+  }));
+  const patterns = Object.keys(dict).filter(k => k.includes('{n}')).map(k =>
+    [new RegExp('^' + k.split('{n}').map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+)') + '$'), k]);
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || navigator.language.slice(0,2); } catch (e) {}
+  if (!NAMES[lang]) lang = 'en';
+  const tr = raw => {
+    const text = raw.replace(/animaciones/g, 'animations');
+    const key = text.replace(/\s+/g,' ').trim();
+    if (!key) return text;
+    let out = dict[key]?.[lang];
+    if (!out) for (const [re, k] of patterns) {
+      const m = key.match(re);
+      if (m && dict[k][lang]) { let i = 1; out = dict[k][lang].replace(/\{n\}/g, () => m[i++]); break; }
+    }
+    return out ? text.match(/^\s*/)[0] + out + text.match(/\s*$/)[0] : text;
+  };
+  const memo = new WeakMap();
+  const apply = (node, prop) => {
+    const all = memo.get(node) || {};
+    let s = all[prop];
+    if (!s || node[prop] !== s.shown) s = all[prop] = {original: node[prop]};
+    s.shown = tr(s.original);
+    if (node[prop] !== s.shown) node[prop] = s.shown;
+    memo.set(node, all);
+  };
+  const FLAGS = {en:'us',es:'ar',pt:'br',ru:'ru',tr:'tr',zh:'cn',uk:'ua',fr:'fr',de:'de',ko:'kr',ja:'jp'};
+  const label = code => `<span class="fi fi-${FLAGS[code]}"></span><span>${NAMES[code]}</span>`;
+  const picker = document.createElement('details');
+  picker.className = 'relative text-base font-semibold text-sc-text';
+  picker.innerHTML = '<summary aria-label="Language" class="flex items-center gap-2.5 cursor-pointer list-none bg-sc-surface border-2 border-sc-amber rounded-lg px-4 py-2.5 hover:bg-sc-card after:content-[\'▾\']"></summary><div class="absolute right-0 mt-1 w-52 max-h-80 overflow-y-auto bg-sc-surface border border-sc-border rounded shadow-xl z-50"></div>';
+  const [current, list] = picker.children;
+  current.innerHTML = label(lang);
+  Object.keys(NAMES).forEach(code => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-sc-card';
+    item.innerHTML = label(code);
+    item.onclick = () => {
+      lang = code;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      current.innerHTML = label(code);
+      picker.open = false;
+      run();
+    };
+    list.append(item);
+  });
+  document.addEventListener('click', e => { if (!picker.contains(e.target)) picker.open = false; });
+  (document.querySelector('header > div > div:last-child') || document.body).append(picker);
+  const run = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      if (!walker.currentNode.parentElement.closest('script,style,select,svg')) apply(walker.currentNode, 'nodeValue');
+    }
+    document.querySelectorAll('[placeholder],[title]').forEach(el => ['placeholder','title'].forEach(p => el[p] && apply(el, p)));
+    document.documentElement.lang = lang;
+  };
+  const observer = new MutationObserver(() => run());
+  observer.observe(document.body, {subtree: true, childList: true, characterData: true});
+  window.addEventListener('DOMContentLoaded', run);
+  run();
+})();
+</script>
 </body>
 </html>
